@@ -32,13 +32,9 @@ exports.handler = async function (event) {
 
     return {
       statusCode: 200,
-      // Shared by everyone with the same favourites for 15 s on Netlify's CDN (they refresh
-      // every 30 s), so repeated calls don't each reach the sources
-      headers: {
-        'Content-Type': 'application/json',
-        'Cache-Control': 'public, max-age=0, must-revalidate',
-        'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=15',
-      },
+      // Never cached: the page only checks when it is opened or refreshed by hand, so each
+      // check must show the live status, not a copy kept from an earlier one
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
       body: JSON.stringify(stations),
     };
   } catch (e) {

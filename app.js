@@ -947,8 +947,6 @@ function showTab(tab) {
   document.querySelectorAll('.map-only').forEach(el => el.classList.toggle('hidden', tab !== 'map'));
   document.querySelectorAll('.fav-only').forEach(el => el.classList.toggle('hidden', tab === 'map'));
   document.getElementById('ts').textContent = updated[tab] || 'Cargando…';
-  document.getElementById('refresh-note').textContent =
-    `Se actualiza cada ${tab === 'map' ? 60 : 30} s`;
 
   if (tab === 'map') {
     ensureMap();
@@ -985,9 +983,9 @@ document.addEventListener('click', e => {
 document.getElementById('btn').addEventListener('click', refresh);
 
 showTab('favorites');
+// Checked once when the page opens (and again only with the refresh button): no polling,
+// so the sources aren't hit over and over from the same IP
 loadFavorites();
-setInterval(loadFavorites, 30_000);
-setInterval(() => { if (activeTab === 'map' && !document.hidden) loadNearby(); }, 60_000);
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js')
